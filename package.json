@@ -1,0 +1,13 @@
+{
+  "name": "trinketopia",
+  "version": "1.0.0",
+  "description": "Trinketopia custom bouquet keychain shop with Node.js API and COBOL pricing backend",
+  "main": "server.js",
+  "scripts": {
+    "build": "cobc -x -free backend/order.cob -o backend/order",
+    "start": "node server.js"
+  },
+  "keywords": ["node", "cobol", "custom", "bouquet", "keychain"],
+  "author": "OpenAI",
+  "license": "MIT"
+}

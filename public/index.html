@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trinketopia — Custom Bouquet Keychain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand-lockup" href="#"><img src="/assets/mascot.jpg" alt="Trinketopia star mascot"><img src="/assets/logo.jpg" alt="Trinketopia — Artfully Made for You"></a>
+      <nav class="nav-links">
+        <a href="#gallery">Gallery</a>
+        <a href="#build">Customize</a>
+        <a href="#checkout">Checkout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">Pastel bouquets, made just for you</p>
+        <h1>Customize a bouquet keychain that feels <span>personal</span>.</h1>
+        <p class="hero-text">
+          Build your own bouquet keychain by choosing every flower, color, ribbon, and optional name.
+          Base price is <strong>₱130</strong> for <strong>8 flowers</strong>. Add extra charm with more flowers and a custom name.
+        </p>
+        <div class="pricing-pills">
+          <span>₱130 / 8 flowers</span>
+          <span>₱5 per name letter</span>
+          <span>₱10 extra small or filler</span>
+          <span>₱15 extra big flower</span>
+        </div>
+        <a href="#build" class="primary-btn">Start customizing</a>
+      </div>
+      <div class="hero-card">
+        <img src="/assets/concept-preview.jpg" alt="AI concept of a colorful bouquet keychain">
+        <div class="hero-note">
+          <strong>Design inspiration:</strong> Customized bouquet keychain with name beads and pastel ribbon.
+        </div>
+      </div>
+    </section>
+
+    <section class="container how"><h2>How it works</h2><div><span>1 · Choose ribbon</span><span>2 · Pick flowers</span><span>3 · Add name</span><span>4 · Review bouquet</span><span>5 · Checkout</span></div></section>
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Product inspiration</p>
+          <h2>Imagine your little bouquet</h2>
+          <p>Explore illustrative bouquet ideas before building your own.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure><img src="/assets/bouquet-1.jpg" alt="Illustrative red and coral beaded bouquet keychain"><figcaption>Cherry blossom inspiration</figcaption></figure>
+          <figure><img src="/assets/bouquet-2.jpg" alt="Illustrative coral and ivory bouquet with red ribbon"><figcaption>Little blooms inspiration</figcaption></figure>
+        </div>
+        <p class="gallery-disclosure">AI-generated concept imagery. Actual handmade products may vary.</p>
+      </div>
+    </section>
+
+    <section class="builder-section container" id="build">
+      <div class="section-heading left">
+        <p class="eyebrow">Main product</p>
+        <h2>Customize your bouquet keychain</h2>
+        <p>
+          Choose your ribbon color, then add at least <strong>8 flowers</strong>. The first 8 flowers are already included in the base price.
+          Additional flowers added after the first 8 will be charged automatically based on type.
+        </p>
+      </div>
+
+      <div class="builder-layout">
+        <div class="builder-main">
+          <div class="card ribbon-card">
+            <div class="card-head">
+              <div>
+                <h3>Step 1: Choose a ribbon color</h3>
+                <p>Select the ribbon color for your bouquet wrap.</p>
+              </div>
+              <div id="ribbonStockNote" class="stock-pill">Loading stock…</div>
+            </div>
+            <div class="ribbon-options" id="ribbonOptions"></div>
+          </div>
+
+          <div class="card flower-library">
+            <div class="card-head">
+              <div>
+                <h3>Step 2: Pick your flowers</h3>
+                <p>Every flower has color options. Add flowers one by one to build your bouquet.</p>
+              </div>
+            </div>
+            <div class="filter-row" id="flowerFilters"><button data-filter="all" class="active">All</button><button data-filter="small">Small flowers</button><button data-filter="big">Big flowers</button><button data-filter="filler">Fillers</button></div><div class="flower-grid" id="flowerGrid"></div>
+          </div>
+          <div class="card name-card">
+            <div class="card-head">
+              <div>
+                <h3>Step 3: Add a custom name (optional)</h3>
+                <p>Each letter costs <strong>₱5</strong>. Spaces are not charged.</p>
+              </div>
+            </div>
+            <label class="field-label" for="nameText">Name beads</label>
+            <input type="text" id="nameText" maxlength="12" placeholder="e.g. KRISTINE">
+            <p class="helper-text" id="nameChargeNote">0 letters · ₱0 add-on</p>
+          </div>
+
+        </div>
+
+        <aside class="summary-panel" id="checkout">
+          <div class="summary-sticky card">
+            <h3>Your design</h3><div id="liveBouquet" class="live-bouquet"></div><p class="gallery-disclosure">Illustrative live preview</p>
+            <p class="summary-subtext">Checkout for one customized bouquet keychain.</p>
+
+            <div class="summary-box soft-box">
+              <div class="summary-line"><span>Selected flowers</span><strong id="selectedFlowersCount">0</strong></div>
+              <div class="summary-line"><span>Included in base price</span><strong>8 flowers</strong></div>
+              <div class="summary-line"><span>Extra small / filler</span><strong id="extraSmallCount">0</strong></div>
+              <div class="summary-line"><span>Extra big flowers</span><strong id="extraBigCount">0</strong></div>
+            </div>
+
+            <div class="summary-box bouquet-list-wrap">
+              <div class="summary-line">
+                <span>Your flower list</span>
+                <button class="text-btn" id="clearBouquetBtn" type="button">Clear all</button>
+              </div>
+              <div id="bouquetList" class="bouquet-list empty">No flowers selected yet.</div>
+            </div>
+
+            <div class="summary-box price-box">
+              <div class="summary-line"><span>Base bouquet (8 flowers)</span><strong>₱130.00</strong></div>
+              <div class="summary-line"><span>Extra flowers</span><strong id="extraFlowersFee">₱0.00</strong></div>
+              <div class="summary-line"><span>Name add-on</span><strong id="nameFee">₱0.00</strong></div>
+              <div class="summary-total"><span>Bouquet total</span><strong id="grandTotal">₱130.00</strong></div>
+            </div>
+
+            <div id="formMessage" class="form-message hidden"></div>
+
+            <button id="placeOrderBtn" class="primary-btn full-width" type="button">Proceed to Checkout</button>
+            <p class="small-note">Your request is saved at checkout. Contact us through our socials to confirm your order.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main><footer class="container site-footer">Trinketopia · Artfully Made for You<br>Facebook &amp; Instagram: @Trinketopia · TikTok: @_trinketopia</footer>
+
+  <div id="confirmationModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close-btn" id="closeModalBtn" type="button">×</button>
+      <img class="thank-mascot" src="/assets/mascot.jpg" alt="Trinketopia mascot">
+      <p class="eyebrow">Request received</p>
+      <h2>Thank you for your order!</h2>
+      <p>Your custom bouquet request has been saved. Message us with your order reference to confirm your order and arrange payment or collection.</p>
+      <div class="confirmation-grid"><div class="soft-box"><p class="tiny-label">Order reference</p><strong id="confirmTracking"></strong></div><div class="soft-box"><p class="tiny-label">Bouquet total</p><strong id="confirmTotal"></strong></div></div>
+      <div class="social-links"><a href="https://www.facebook.com/Trinketopia" target="_blank" rel="noopener noreferrer">Facebook · @Trinketopia</a><a href="https://www.instagram.com/Trinketopia/" target="_blank" rel="noopener noreferrer">Instagram · @Trinketopia</a><a href="https://www.tiktok.com/@_trinketopia" target="_blank" rel="noopener noreferrer">TikTok · @_trinketopia</a></div>
+      <p class="small-note">No payment has been collected. Please contact us to finalize your request.</p>
+      <button id="continueShoppingBtn" class="primary-btn" type="button">Continue shopping</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
